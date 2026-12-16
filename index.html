@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de Login</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background: linear-gradient(to right, black, purple);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .boxLogin {
+            background-color: white;
+            width: 350px;
+            height: 350px;
+            border-radius: 8px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        
+        h3, p {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        #email, #senha {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10%;
+            background-color: blue;
+            color: white;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .bi-lock-fill {
+            display: block; /* Permite centralizar o ícone */
+            font-size: 20px;
+            color: blue;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+    <body>
+        <div class="boxLogin">
+            <i class="bi bi-lock-fill"></i>
+            <h3>Login</h3>
+            <p>Sistema de Autenticação</p>
+
+            <div>
+                <label for="email">E-mail</label>
+                <input type="text" id="email">
+            </div>
+            <div>
+                <label for="senha">Senha</label>
+                <input type="password" id="senha">
+            </div>
+            <div>
+                <input type="checkbox" id="termoDeUso"> <label
+                for="termoDeUso">Li e concordo com os termos de uso</label>
+            </div>
+            <div>
+                <button type="button" onclick="logar()">Entrar</button>
+            </div>
+        </div>
+
+        <script>
+
+            //Simulação de um banco de dados com uma lista de objetos
+            let usuarios = [
+                { nome: "Paloma", email: "paloma@gmail.com", senha: "pa123456" },
+                { nome: "Miguel", email: "mguel12@gmail.com", senha: "123456mg"},
+                { nome: "Cristina", email: "cris@gmail.com", senha: "123cr456"}
+            ];
+
+            function logar() {
+                let email = document.querySelector('#email').value;
+                let senha = document.querySelector('#senha').value;
+                let termoDeUso = document.querySelector('#termoDeUso').checked;
+                if ( email == '') {
+                    alert("O campo email é obrigatório!");
+                    return;
+                }
+
+                if ( senha == '') {
+                    alert("O campo senha é obrigatório!");
+                    return;
+                }
+
+                if ( termoDeUso == false ) {
+                    alert("Você deve concordar com os termos de uso para logar!");
+                    return;
+                }
+
+                let usuarioEncontrado = usuarios.find(item => {
+                    return item.email == email && item.senha == senha
+                })
+
+                if ( usuarioEncontrado ) {
+                    //alert("Usuário logado com sucesso!");
+                    window.location.href = "home.html";
+                }
+                else {
+                    alert("E-mail ou senha estão incorretos!");
+                }
+            }
+        </script>
+    </body>
+</html>
